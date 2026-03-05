@@ -1,40 +1,60 @@
 # Aurora Agent
 
-Standalone AI agent with tool use — runs entirely in your terminal.
+Standalone AI agent with tool use. Runs in terminal **or** as a Telegram bot.
+
+Powered by **Claude claude-opus-4-6** (Anthropic).
 
 ## Features
 
-- Powered by **Claude claude-opus-4-6** (Anthropic)
-- Tool use: read/write files, run shell commands, search the web
-- Conversation history in-session
-- Colourful terminal UI
+- Tool use: read/write files, run shell commands, search the web (DuckDuckGo)
+- Conversation history per session
+- Terminal mode with colourful UI
+- Telegram Bot mode for mobile use
 
-## Quick Start
+---
+
+## Terminal mode
 
 ```bash
-# 1. Install dependencies
 pip install -r requirements.txt
-
-# 2. Set your API key
 export ANTHROPIC_API_KEY=sk-ant-...
-
-# 3. Run Aurora
 python main.py
 ```
 
-Or pass the key directly:
+Terminal commands: `/clear`, `/help`, `/exit`
+
+---
+
+## Telegram Bot mode (mobile)
+
+### 1. Create a bot via @BotFather
+
+1. Open Telegram → search **@BotFather**
+2. Send `/newbot`
+3. Give it a name (e.g. `Aurora`) and a username (e.g. `my_aurora_bot`)
+4. Copy the token: `123456789:ABCdef...`
+
+### 2. Run the bot on your server
 
 ```bash
-python main.py --api-key sk-ant-...
+pip install -r requirements.txt
+
+export ANTHROPIC_API_KEY=sk-ant-...
+export TELEGRAM_BOT_TOKEN=123456789:ABCdef...
+
+python telegram_bot.py
 ```
 
-## Commands
+### 3. Open Telegram on your phone and chat with your bot
 
-| Command  | Description                 |
-|----------|-----------------------------|
-| `/clear` | Clear conversation history  |
-| `/help`  | Show help                   |
-| `/exit`  | Exit Aurora                 |
+Send any message — Aurora will reply using Claude claude-opus-4-6 with full tool access.
+
+Bot commands:
+- `/start` — welcome message
+- `/clear` — clear conversation history
+- `/help` — show help
+
+---
 
 ## Available Tools
 
@@ -49,4 +69,5 @@ python main.py --api-key sk-ant-...
 ## Requirements
 
 - Python 3.12+
-- `anthropic` Python SDK
+- `anthropic` — Claude API SDK
+- `python-telegram-bot` — Telegram integration (for bot mode)
